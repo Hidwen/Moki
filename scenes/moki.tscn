@@ -39,7 +39,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_dvcce")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"blink",
 "speed": 10.0
 }, {
@@ -67,7 +67,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("11_4oa3l")
 }],
-"loop": 1,
+"loop": 2,
 "name": &"happy",
 "speed": 7.0
 }, {
@@ -100,10 +100,19 @@ animations = [{
 "speed": 3.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_lsra6"]
+radius = 40.0
+
 [node name="Moki" type="Node2D" unique_id=43516506]
 script = ExtResource("1_ilxjg")
 
-[node name="petSprite" type="AnimatedSprite2D" parent="." unique_id=911685749]
+[node name="PetSprite" type="AnimatedSprite2D" parent="." unique_id=911685749]
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_qnwt0")
-animation = &"idle"
+animation = &"drink"
+frame_progress = 0.06875401
+
+[node name="PetArea" type="Area2D" parent="." unique_id=82583883]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PetArea" unique_id=228434306]
+shape = SubResource("CircleShape2D_lsra6")
