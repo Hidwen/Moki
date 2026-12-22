@@ -101,7 +101,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lsra6"]
-radius = 40.0
+radius = 68.154236
 
 [node name="Moki" type="Node2D" unique_id=43516506]
 script = ExtResource("1_ilxjg")
@@ -110,9 +110,12 @@ script = ExtResource("1_ilxjg")
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_qnwt0")
 animation = &"drink"
-frame_progress = 0.06875401
+frame_progress = 0.21522231
 
 [node name="PetArea" type="Area2D" parent="." unique_id=82583883]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PetArea" unique_id=228434306]
+position = Vector2(-6, 13)
 shape = SubResource("CircleShape2D_lsra6")
+
+[connection signal="input_event" from="PetArea" to="." method="_on_pet_area_input_event"]
