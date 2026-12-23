@@ -22,4 +22,3 @@ func let_moki_rest():
 	energy = minf(energy + 30.0, 100.0)
 	sleepiness = maxf(sleepiness - 30.0, 0.0)
 	
-	

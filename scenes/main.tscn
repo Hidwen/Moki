@@ -1,8 +1,64 @@
 [gd_scene format=3 uid="uid://dlqwfsnd1sot"]
 
 [ext_resource type="PackedScene" uid="uid://dhgp86ugffm2g" path="res://scenes/moki.tscn" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://0a6amermvmwo" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://dgeig2kpjenbu" path="res://scripts/needs.gd" id="2_0wfyh"]
 
 [node name="Main" type="Node2D" unique_id=595608767]
+script = ExtResource("1_sugp2")
 
 [node name="Moki" parent="." unique_id=43516506 instance=ExtResource("1_o5qli")]
 position = Vector2(160, 140)
+
+[node name="Needs" type="Node" parent="." unique_id=761858357]
+script = ExtResource("2_0wfyh")
+
+[node name="PetUI" type="CanvasLayer" parent="." unique_id=183472632]
+
+[node name="Menu" type="Control" parent="PetUI" unique_id=2078706488]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HappinessLabel" type="Label" parent="PetUI/Menu" unique_id=10446552]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ThirstLabel" type="Label" parent="PetUI/Menu" unique_id=1406576934]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="SleepLabel" type="Label" parent="PetUI/Menu" unique_id=955131624]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="EnergyLabel" type="Label" parent="PetUI/Menu" unique_id=473053009]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="WaterButton" type="Button" parent="PetUI/Menu" unique_id=735239411]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Give Moki Water.
+"
+
+[node name="PlayButton" type="Button" parent="PetUI/Menu" unique_id=111717644]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Play with Moki."
+
+[node name="RestButton" type="Button" parent="PetUI/Menu" unique_id=628914330]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Let moki Rest."
