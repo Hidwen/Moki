@@ -62,3 +62,27 @@ layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
 text = "Let moki Rest."
+
+[node name="Label" type="Label" parent="PetUI/Menu" unique_id=612305818]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Label2" type="Label" parent="PetUI/Menu" unique_id=552392158]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Label3" type="Label" parent="PetUI/Menu" unique_id=1190774082]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Label4" type="Label" parent="PetUI/Menu" unique_id=323698711]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="pressed" from="PetUI/Menu/WaterButton" to="." method="_on_water_button_pressed"]
+[connection signal="pressed" from="PetUI/Menu/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="PetUI/Menu/RestButton" to="." method="_on_rest_button_pressed"]

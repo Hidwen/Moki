@@ -1,3 +1,5 @@
+extends Node2D
+
 @onready var needs = $Needs
 
 @onready var happy_label: Label = $PetUI/Menu/HappinessLabel
@@ -11,4 +13,14 @@ func _process(_delta):
 func update_labels():
 	happy_label.text = "Happiness: %d%%" % int(needs.happiness)
 	thirst_label.text = "Thirst: %d%%" % int(needs.thirst)
+	energy_label.text = "Energy: %d%%" % int(needs.energy)
+	sleep_label.text = "Sleepiness: %d%%" % int(needs.sleepiness)
+	 
+func _on_water_button_pressed():
+	needs.give_water()
 	
+func _on_play_button_pressed():
+	needs.give_attention() 
+
+func _on_rest_button_pressed():
+	needs.let_moki_rest()
