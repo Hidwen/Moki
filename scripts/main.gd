@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var needs = $Needs
+@onready var reminder_timer: Timer = $ReminderTimer
 
 
 @onready var happy_label: Label = $PetUI/Menu/HappinessLabel
@@ -8,28 +9,122 @@ extends Node2D
 @onready var energy_label: Label = $PetUI/Menu/EnergyLabel
 @onready var sleep_label: Label = $PetUI/Menu/SleepLabel
 
-func _process(_delta):
-	update_labels()
+
+@onready var plant_label: Label = $PetUI/Menu/PlantLabel
+@onready var garden_status: Label = $PetUI/Menu/GardenStatus
+@onready var reminder_label: Label = $PetUI/Menu/RemimderLabel
+
+var plant_stage := 0
+var plant_water := 0
+
+var reminders := [
+	"Moki says: Time for water break!",
+	"Moki says: Stretch your legs a little!",
+	"Moki says: Take a moment to rest."
 	
-func update_labels():
+]
+
+func _ready():
+	load_game()
+	update_screen()
+
+func _process(_delta):
+	update_needs_labels()
+	
+func update_needs_labels():
 	happy_label.text = "Happiness: %d%%" % int(needs.happiness)
 	thirst_label.text = "Thirst: %d%%" % int(needs.thirst)
 	energy_label.text = "Energy: %d%%" % int(needs.energy)
 	sleep_label.text = "Sleepiness: %d%%" % int(needs.sleepiness)
 	 
+
+func update_screen():
+	update_needs_labels()
+	match plant_stage:
+		0:
+			plant_label.text = "🌱"
+			garden_status.text = "A little seed is seeking water."
+		1:
+			plant_label.text = "🪴"
+			garden_status.text = "The little plant is rising!"
+		2:
+			plant_label.text = "🌼"
+			garden_status.text = "You plant has bloomed ."
+
 func _on_water_button_pressed():
 	needs.give_water()
+	update_screen()
 	  
 func _on_play_button_pressed():
 	needs.give_attention() 
+	update_screen()
   
 func _on_rest_button_pressed():
 	needs.let_moki_rest() 
+	update_screen()
+	
 
 
-func _on_garden_water_button_pressed() -> void:
-	pass # Replace with function body.
+func _on_garden_water_button_pressed():
+	plant_water += 1
+	if plant_water >=2 and plant_stage < 2:
+		plant_stage +=1
+		plant_water = 0
+	update_screen()
+	
 
 
-func _on_reminder_timer_timeout() -> void:
-	pass # Replace with function body.
+func _on_reminder_timer_timeout():
+	var message_index := randi_range(0, reminders.size() - 1)
+	reminder_label.text = reminders[message_index]
+	reminder_label.visible = true
+
+func _on_save_button_pressed():
+	save_game()
+	garden_status.text = "Your progress has been saved."
+	
+func save_game():
+	var progress = {
+		"happiness": needs.happiness,
+		"thirst": needs.thirst,
+		"energy": needs.energy,
+		"sleepiness": needs.sleepiness,
+		"plant_stage": plant_stage,
+		"plant_water": plant_water
+	}
+	#temp stroing file outside project directory
+	var file = FileAccess.open("user://moki_save.json", FileAccess.WRITE)
+
+	if file:
+		file.store_string(JSON.stringify(progress))
+		file.close()
+	
+func load_game():
+	if not FileAccess.file_exists("user://moki_save.json"):
+		return
+	
+	var file = FileAccess.open("user://moki_save.json", FileAccess.READ)
+	
+	if file == null:
+		return
+	var saved_text = file.get_as_text()
+	file.close()
+	
+	var progress = JSON.parse_string(saved_text)
+	if typeof(progress) != TYPE_DICTIONARY:
+		return
+		
+	needs.happiness = float(progress.get("happiness", 80.0))
+	needs.thirst = float(progress.get("thirst", 20.0))
+	needs.energy = float(progress.get("energy", 90.0))
+	needs.sleepiness = float(progress.get("sleepiness", 10.0))
+	plant_stage = int(progress.get("plant_stage", 0))
+	plant_water	= int(progress.get("plant_water", 0))
+	
+func _notification(what):
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_game()
+		get_tree().quit()
+		
+		
+		
