@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dlqwfsnd1sot"]
+
+[ext_resource type="PackedScene" uid="uid://dhgp86ugffm2g" path="res://scenes/moki.tscn" id="1_o5qli"]
+
+[node name="Main" type="Node2D" unique_id=595608767]
+
+[node name="Moki" parent="." unique_id=43516506 instance=ExtResource("1_o5qli")]
+position = Vector2(160, 140)
