@@ -63,26 +63,48 @@ offset_right = 8.0
 offset_bottom = 8.0
 text = "Let moki Rest."
 
-[node name="Label" type="Label" parent="PetUI/Menu" unique_id=612305818]
+[node name="GardenTitle" type="Label" parent="PetUI/Menu" unique_id=612305818]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+text = "Moki's little Garden"
 
-[node name="Label2" type="Label" parent="PetUI/Menu" unique_id=552392158]
+[node name="PlantLabel" type="Label" parent="PetUI/Menu" unique_id=552392158]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+text = "Plant"
 
-[node name="Label3" type="Label" parent="PetUI/Menu" unique_id=1190774082]
+[node name="GardenStatus" type="Label" parent="PetUI/Menu" unique_id=1190774082]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+text = "A little seed is growing....."
 
-[node name="Label4" type="Label" parent="PetUI/Menu" unique_id=323698711]
+[node name="GardenWaterButton" type="Button" parent="PetUI/Menu" unique_id=926900529]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Water Plant"
+
+[node name="ReminderLabel" type="Label" parent="PetUI/Menu" unique_id=2122348449]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
+text = "Moki says: Remember to drink some Water !"
+
+[node name="SaveButton" type="Button" parent="PetUI/Menu" unique_id=1533572804]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Save Moki"
+
+[node name="ReminderTimer" type="Timer" parent="." unique_id=1807929979]
+wait_time = 1800.0
+autostart = true
 
 [connection signal="pressed" from="PetUI/Menu/WaterButton" to="." method="_on_water_button_pressed"]
 [connection signal="pressed" from="PetUI/Menu/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="PetUI/Menu/RestButton" to="." method="_on_rest_button_pressed"]
+[connection signal="pressed" from="PetUI/Menu/GardenWaterButton" to="." method="_on_garden_water_button_pressed"]
+[connection signal="timeout" from="ReminderTimer" to="." method="_on_reminder_timer_timeout"]

@@ -2,6 +2,7 @@ extends Node2D
 
 @onready var needs = $Needs
 
+
 @onready var happy_label: Label = $PetUI/Menu/HappinessLabel
 @onready var thirst_label: Label = $PetUI/Menu/ThirstLabel
 @onready var energy_label: Label = $PetUI/Menu/EnergyLabel
@@ -18,9 +19,17 @@ func update_labels():
 	 
 func _on_water_button_pressed():
 	needs.give_water()
-	
+	  
 func _on_play_button_pressed():
 	needs.give_attention() 
-
+  
 func _on_rest_button_pressed():
-	needs.let_moki_rest()
+	needs.let_moki_rest() 
+
+
+func _on_garden_water_button_pressed() -> void:
+	pass # Replace with function body.
+
+
+func _on_reminder_timer_timeout() -> void:
+	pass # Replace with function body.
