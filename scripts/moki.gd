@@ -6,6 +6,9 @@ var bob_clock := 0.0
 var blink_clock := 0.0
 var is_doing_something := false
 
+var is_dragging := false
+var drag_offset := Vector2.ZERO
+
 #Settings functions:
 
 func _ready():
@@ -14,6 +17,7 @@ func _ready():
 func _process(delta):
 	bob_clock += delta
 	blink_clock += delta
+	_process_drag()
 	
 	#floating state:
 	pet_sprite.position.y = sin(bob_clock * 2.0) * 5.0
@@ -27,10 +31,15 @@ func _process(delta):
 		await pet_sprite.animation_finished
 		pet_sprite.play("idle")
 		
-func _on_pet_area_input_event(_viewport, event, _Shape_index):
+func _on_pet_area_input_event(_viewport, event, _shape_index):
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-			react_to_click()
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				is_dragging = true
+				drag_offset = global_position - get_global_mouse_position()
+			else:
+				is_dragging = false
+				
 			
 func react_to_click():
 	if is_doing_something:
@@ -42,3 +51,7 @@ func react_to_click():
 	pet_sprite.play("idle")
 	is_doing_something = false
 	
+func _process_drag():
+	if is_dragging:
+		global_position = get_global_mouse_position() + drag_offset
+		
