@@ -12,8 +12,8 @@ func _process(delta):
 	sleepiness = minf(sleepiness + delta *0.18, 100.0)
 	
 func give_water():
-	thirst = maxf(thirst - 35.0, 0.0)
-	happiness = minf(happiness + 5.0, 100.0)
+	thirst = maxf(thirst - 12.0, 0.0)
+	happiness = minf(happiness + 3.0, 100.0)
 	
 func give_attention():
 	happiness = minf(happiness + 15.0, 100.0)

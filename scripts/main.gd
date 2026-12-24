@@ -3,6 +3,8 @@ extends Node2D
 @onready var needs = $Needs
 @onready var reminder_timer: Timer = $ReminderTimer
 
+@onready var menu: Control = $PetUI/Menu
+
 
 @onready var happy_label: Label = $PetUI/Menu/HappinessLabel
 @onready var thirst_label: Label = $PetUI/Menu/ThirstLabel
@@ -27,6 +29,7 @@ var reminders := [
 func _ready():
 	load_game()
 	update_screen()
+	menu.hide()
 
 func _process(_delta):
 	update_needs_labels()

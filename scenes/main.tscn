@@ -23,6 +23,7 @@ script = ExtResource("2_0wfyh")
 [node name="PetUI" type="CanvasLayer" parent="." unique_id=183472632]
 
 [node name="Menu" type="Control" parent="PetUI" unique_id=2078706488]
+visible = false
 layout_mode = 3
 anchors_preset = 12
 anchor_top = 1.0
