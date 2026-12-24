@@ -115,6 +115,7 @@ func update_needs_labels():
 	sleep_label.text = "Sleepiness: %d%%" % int(needs.sleepiness)
 	 
 
+
 func update_screen():
 	update_needs_labels()
 	#match plant_stage:
