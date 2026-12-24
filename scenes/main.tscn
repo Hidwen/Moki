@@ -71,12 +71,11 @@ offset_bottom = 163.0
 
 [node name="WaterButton" type="Button" parent="PetUI/Menu" unique_id=735239411]
 layout_mode = 0
-offset_left = 82.0
-offset_top = 248.0
-offset_right = 222.0
-offset_bottom = 279.0
-text = "Give Moki Water.
-"
+offset_left = 20.0
+offset_top = 195.0
+offset_right = 105.0
+offset_bottom = 235.0
+text = "Water"
 
 [node name="PlayButton" type="Button" parent="PetUI/Menu" unique_id=111717644]
 layout_mode = 0
@@ -98,42 +97,42 @@ text = "Rest
 
 [node name="GardenTitle" type="Label" parent="PetUI/Menu" unique_id=612305818]
 layout_mode = 0
-offset_left = 103.0
-offset_top = 8.0
-offset_right = 254.0
-offset_bottom = 31.0
+offset_left = 358.0
+offset_top = 23.0
+offset_right = 509.0
+offset_bottom = 46.0
 text = "Moki's little Garden"
 
 [node name="PlantLabel" type="Label" parent="PetUI/Menu" unique_id=552392158]
 layout_mode = 0
-offset_left = 19.0
-offset_top = 11.0
-offset_right = 60.0
-offset_bottom = 34.0
+offset_left = 378.0
+offset_top = 152.0
+offset_right = 419.0
+offset_bottom = 175.0
 text = "Plant"
 
 [node name="GardenStatus" type="Label" parent="PetUI/Menu" unique_id=1190774082]
 layout_mode = 0
-offset_left = 1.0
-offset_top = 61.0
-offset_right = 197.0
-offset_bottom = 84.0
+offset_left = 333.0
+offset_top = 94.0
+offset_right = 529.0
+offset_bottom = 117.0
 text = "A little seed is growing....."
 
 [node name="GardenWaterButton" type="Button" parent="PetUI/Menu" unique_id=926900529]
 layout_mode = 0
-offset_left = 19.0
-offset_top = 195.0
-offset_right = 104.0
-offset_bottom = 235.0
-text = "Water
-"
+offset_left = 196.0
+offset_top = 30.0
+offset_right = 304.0
+offset_bottom = 70.0
+text = "gardenwater"
 
 [node name="ReminderLabel" type="Label" parent="PetUI/Menu" unique_id=2122348449]
 layout_mode = 0
-offset_top = 40.0
-offset_right = 341.0
-offset_bottom = 63.0
+offset_left = 9.0
+offset_top = 283.0
+offset_right = 350.0
+offset_bottom = 306.0
 text = "Moki says: Remember to drink some Water !"
 
 [node name="SaveButton" type="Button" parent="PetUI/Menu" unique_id=1533572804]
