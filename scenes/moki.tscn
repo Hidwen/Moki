@@ -39,7 +39,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_dvcce")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"blink",
 "speed": 10.0
 }, {
@@ -66,8 +66,74 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("11_4oa3l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2rwre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fl83l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hweo4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2rwre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fl83l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hweo4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2rwre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fl83l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hweo4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_4oa3l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2rwre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fl83l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hweo4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_4oa3l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2rwre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fl83l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hweo4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2rwre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fl83l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_hweo4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2rwre")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_fl83l")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"happy",
 "speed": 7.0
 }, {
@@ -109,8 +175,7 @@ script = ExtResource("1_ilxjg")
 [node name="PetSprite" type="AnimatedSprite2D" parent="." unique_id=911685749]
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_qnwt0")
-animation = &"drink"
-frame_progress = 0.21522231
+animation = &"happy"
 
 [node name="PetArea" type="Area2D" parent="." unique_id=82583883]
 

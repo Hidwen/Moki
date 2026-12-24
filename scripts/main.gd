@@ -4,7 +4,7 @@ extends Node2D
 @onready var reminder_timer: Timer = $ReminderTimer
 
 @onready var menu: Control = $PetUI/Menu
-
+@onready var pet_context_menu: PopupMenu = $PetUI/PetContextMenu
 
 @onready var happy_label: Label = $PetUI/Menu/HappinessLabel
 @onready var thirst_label: Label = $PetUI/Menu/ThirstLabel
@@ -30,6 +30,9 @@ func _ready():
 	load_game()
 	update_screen()
 	menu.hide()
+	pet_context_menu.id_pressed.connect(_on_pet_context_menu_id_pressed)
+	pet_context_menu.set_item_id(0, 0)
+	pet_context_menu.set_item_id(1, 1)
 
 func _process(_delta):
 	update_needs_labels()
@@ -137,3 +140,14 @@ func _on_quit_button_pressed():
 	save_game()
 	get_tree().quit()
 	
+func show_pet_context_menu():
+	pet_context_menu.position = get_viewport().get_mouse_position()
+	pet_context_menu.popup()
+
+func _on_pet_context_menu_id_pressed(id: int):
+	match id:
+		0:
+			menu.show()
+		1:
+			save_game()
+			get_tree().quit()

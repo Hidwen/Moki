@@ -58,9 +58,11 @@ func play_blink():
 		
 func _on_pet_area_input_event(_viewport, event, _shape_index):
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT :
 			react_to_click()
-				
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			get_parent().show_pet_context_menu()
+			
 			
 func react_to_click():
 	if is_doing_something:
@@ -68,7 +70,7 @@ func react_to_click():
 		
 	is_doing_something = true
 	pet_sprite.play("happy")
-	await pet_sprite.animation_finished
+	await get_tree().create_timer(5.0).timeout
 	if is_inside_tree():
 		pet_sprite.play("idle")
 		is_doing_something = false
