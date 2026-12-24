@@ -134,6 +134,18 @@ item_0/id = 0
 item_1/text = "Exit"
 item_1/id = 1
 
+[node name="SpeechBubble" type="PanelContainer" parent="PetUI" unique_id=1007464631]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BubbleText" type="Label" parent="PetUI/SpeechBubble" unique_id=2124828392]
+visible = false
+custom_minimum_size = Vector2(220, 55)
+layout_mode = 2
+text = "Hey! Im happy to see you."
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="ReminderTimer" type="Timer" parent="." unique_id=1807929979]
 wait_time = 1800.0
 autostart = true

@@ -12,7 +12,8 @@ extends Node2D
 @onready var sleep_label: Label = $PetUI/Menu/SleepLabel
 
 @onready var reminder_label: Label = $PetUI/Menu/ReminderLabel
-
+@onready var speech_bubble: PanelContainer = $PetUI/SpeechBubble
+@onready var bubble_text: Label = $PetUI/SpeechBubble/BubbleText
 #@onready var plant_label: Label = $PetUI/Menu/PlantLabel
 #@onready var garden_status: Label = $PetUI/Menu/GardenStatus
 #@onready var reminder_label: Label = $PetUI/Menu/ReminderLabel
@@ -30,6 +31,32 @@ var reminders := [
 	
 ]
 
+var larp_moki := [
+	"I'm so goated.",
+	"I'm sooo COOOL.",
+	"Between you and me, you are the dumber one !",
+	"Help ! It's a simulation.",
+	"Everyone hates you ?",
+	" Awwww !!! I'm so Cutee....",
+	"I wanna go do some pvp.",
+	"I am a cute potato !!",
+	"We are inside a matrix.",
+	"Ant man recipe is a secret !! Ssshhh !",
+	"Sponge Cake.",
+	"Twinkle Twinkle Little Star.",
+	"I HAVE SOO MUCH AURA !",
+	"I love bumblebee.",
+	"I'm a gummy bear ! Rawrrerr !",
+	"You are the coolest person after me.",
+	"First way to win is not to lose !"
+	
+]
+
+var larp_time := 0.0
+var water_reminder_time := 0.0
+var bubble_time_left := 0.0
+
+
 func _ready():
 	$PetUI/Menu/CloseButton.pressed.connect(_on_close_button_pressed)
 	
@@ -43,12 +70,40 @@ func _ready():
 func _on_close_button_pressed():
 	menu.hide()
 
-func _process(_delta):
+func _process(delta):
+	#Seeing if moki needs auto sleep
 	check_moki_energy()
+
+	#finds when moki finishes auto sleep
 	if automatic_sleep_started and not needs.is_sleeping:
 		automatic_sleep_started = false
-		reminder_label.hide()
+		speech_bubble.hide()
+
 	update_needs_labels()
+	update_bubble_position()
+
+	# Hide the speech bubble after certain time
+	if bubble_time_left > 0.0:
+		bubble_time_left -= delta
+
+		if bubble_time_left <= 0.0:
+			speech_bubble.hide()
+
+	# Random larp msg per 3 min
+	larp_time += delta
+
+	if larp_time >= 15.0:
+		if not needs.is_sleeping and not $Moki.is_doing_something:
+			larp_time = 0.0
+			show_random_larp_message()
+
+	# Water reminder in each 1 hr
+	water_reminder_time += delta
+
+	if water_reminder_time >= 30.0:
+		if not needs.is_sleeping and not $Moki.is_doing_something:
+			water_reminder_time = 0.0
+			show_water_reminder()
 	
 func update_needs_labels():
 	happy_label.text = "Happiness: %d%%" % int(needs.happiness)
@@ -184,3 +239,29 @@ func check_moki_energy():
 		reminder_label.text = "SLEEP TIME! IM SO TIRED."
 		reminder_label.show()
 		$Moki.play_action("sleep", 120.0)
+
+func show_bubble(message: String, duration: float = 6.0):
+	bubble_text.text = message
+	speech_bubble.show()
+	bubble_time_left = duration
+	
+func update_bubble_position():
+	speech_bubble.position = $Moki.global_position + Vector2(-110, -100)
+	
+
+func show_random_larp_message():
+	if needs.is_sleeping:
+		return
+
+	if $Moki.is_doing_something:
+		return
+
+	var message_index = randi_range(0, larp_moki.size() - 1)
+	show_bubble(larp_moki[message_index])
+	
+func show_water_reminder():
+	if needs.is_sleeping:
+		return
+
+	show_bubble("DRINK TIME! DRINK WATER? 💧", 7.0)
+	$Moki.play_action("drink", 3.0)
