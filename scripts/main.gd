@@ -95,7 +95,7 @@ func _process(delta):
 	#Random larp msg per 3 min
 	larp_time += delta
 
-	if larp_time >= 15.0:
+	if larp_time >= 300.0:
 		if not needs.is_sleeping and not $Moki.is_doing_something:
 			larp_time = 0.0
 			show_random_larp_message()
@@ -103,7 +103,7 @@ func _process(delta):
 	#Water reminder in each 1 hr
 	water_reminder_time += delta
 
-	if water_reminder_time >= 30.0:
+	if water_reminder_time >= 3600.0:
 		if not needs.is_sleeping and not $Moki.is_doing_something:
 			water_reminder_time = 0.0
 			show_water_reminder()
@@ -249,8 +249,7 @@ func show_bubble(message: String, duration: float = 6.0):
 	bubble_time_left = duration
 	
 func update_bubble_position():
-	speech_bubble.position = $Moki.global_position + Vector2(-110, -100)
-	
+	speech_bubble.position = $Moki.global_position + Vector2(-110, -125)
 
 func show_random_larp_message():
 	if needs.is_sleeping:
@@ -266,5 +265,5 @@ func show_water_reminder():
 	if needs.is_sleeping:
 		return
 
-	show_bubble("DRINK TIME! DRINK WATER? 💧", 7.0)
+	show_bubble("DRINK TIME! DRINK WATER? ", 7.0)
 	$Moki.play_action("drink", 3.0)
