@@ -11,6 +11,17 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ecm30"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.9137255, 0.8666667, 0.9411765, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
 [node name="Main" type="Node2D" unique_id=595608767]
 script = ExtResource("1_sugp2")
 
@@ -135,16 +146,23 @@ item_1/text = "Exit"
 item_1/id = 1
 
 [node name="SpeechBubble" type="PanelContainer" parent="PetUI" unique_id=1007464631]
-offset_right = 40.0
-offset_bottom = 40.0
+custom_minimum_size = Vector2(240, 65)
+offset_left = 120.0
+offset_top = 40.0
+offset_right = 360.0
+offset_bottom = 105.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ecm30")
 
 [node name="BubbleText" type="Label" parent="PetUI/SpeechBubble" unique_id=2124828392]
-visible = false
 custom_minimum_size = Vector2(220, 55)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.21960784, 0.15294118, 0.2627451, 1)
+theme_override_font_sizes/font_size = 14
 text = "Hey! Im happy to see you."
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="ReminderTimer" type="Timer" parent="." unique_id=1807929979]
 wait_time = 1800.0

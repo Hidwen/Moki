@@ -67,6 +67,9 @@ func _ready():
 	pet_context_menu.set_item_id(0, 0)
 	pet_context_menu.set_item_id(1, 1)
 	
+	randomize()
+	speech_bubble.hide()
+	
 func _on_close_button_pressed():
 	menu.hide()
 
@@ -82,14 +85,14 @@ func _process(delta):
 	update_needs_labels()
 	update_bubble_position()
 
-	# Hide the speech bubble after certain time
+	#Hide the speech bubble after certain time
 	if bubble_time_left > 0.0:
 		bubble_time_left -= delta
 
 		if bubble_time_left <= 0.0:
 			speech_bubble.hide()
 
-	# Random larp msg per 3 min
+	#Random larp msg per 3 min
 	larp_time += delta
 
 	if larp_time >= 15.0:
@@ -97,7 +100,7 @@ func _process(delta):
 			larp_time = 0.0
 			show_random_larp_message()
 
-	# Water reminder in each 1 hr
+	#Water reminder in each 1 hr
 	water_reminder_time += delta
 
 	if water_reminder_time >= 30.0:
