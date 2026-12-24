@@ -3,13 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://dhgp86ugffm2g" path="res://scenes/moki.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://0a6amermvmwo" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://dgeig2kpjenbu" path="res://scripts/needs.gd" id="2_0wfyh"]
+[ext_resource type="Texture2D" uid="uid://efgflmcx16ar" path="res://assets/bg/bgimage.jpg" id="4_jyhfs"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
-bg_color = Color(0.24546641, 0, 0.453125, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jyhfs"]
+texture = ExtResource("4_jyhfs")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ecm30"]
 content_margin_left = 12.0
@@ -21,6 +18,13 @@ corner_radius_top_left = 18
 corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sugp2"]
+texture = ExtResource("4_jyhfs")
+texture_margin_left = 15.0
+texture_margin_top = 15.0
+texture_margin_right = 15.0
+texture_margin_bottom = 15.0
 
 [node name="Main" type="Node2D" unique_id=595608767]
 script = ExtResource("1_sugp2")
@@ -50,7 +54,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
+theme_override_styles/panel = SubResource("StyleBoxTexture_jyhfs")
 
 [node name="HappinessLabel" type="Label" parent="PetUI/Menu" unique_id=10446552]
 layout_mode = 0
@@ -108,8 +112,10 @@ text = "Rest
 
 [node name="MusicButton" type="Button" parent="PetUI/Menu" unique_id=1916350886]
 layout_mode = 0
-offset_right = 142.0
-offset_bottom = 31.0
+offset_left = 159.0
+offset_top = 148.0
+offset_right = 301.0
+offset_bottom = 179.0
 text = "Listen to Music ♫"
 
 [node name="ReminderLabel" type="Label" parent="PetUI/Menu" unique_id=2122348449]
@@ -122,18 +128,18 @@ text = "Moki says: Remember to drink some Water !"
 
 [node name="SaveButton" type="Button" parent="PetUI/Menu" unique_id=1533572804]
 layout_mode = 0
-offset_left = 219.0
-offset_top = 69.0
-offset_right = 275.0
-offset_bottom = 100.0
+offset_left = 157.0
+offset_top = 242.0
+offset_right = 213.0
+offset_bottom = 273.0
 text = "Save"
 
 [node name="QuitButton" type="Button" parent="PetUI/Menu" unique_id=1808334579]
 layout_mode = 0
-offset_left = 217.0
-offset_top = 103.0
-offset_right = 274.0
-offset_bottom = 134.0
+offset_left = 228.0
+offset_top = 242.0
+offset_right = 285.0
+offset_bottom = 273.0
 text = "Quit"
 
 [node name="CloseButton" type="Button" parent="PetUI/Menu" unique_id=293022784]
@@ -154,6 +160,7 @@ item_1/text = "Exit"
 item_1/id = 1
 
 [node name="SpeechBubble" type="PanelContainer" parent="PetUI" unique_id=1007464631]
+visible = false
 custom_minimum_size = Vector2(220, 40)
 offset_left = 120.0
 offset_top = 40.0
@@ -186,6 +193,7 @@ offset_right = 160.0
 offset_bottom = 180.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_sugp2")
 
 [node name="MusicContent" type="VBoxContainer" parent="PetUI/MusicPanel" unique_id=762580495]
 layout_mode = 2
@@ -194,6 +202,11 @@ theme_override_constants/separation = 12
 [node name="MusicTitle" type="Label" parent="PetUI/MusicPanel/MusicContent" unique_id=706947515]
 layout_mode = 2
 text = "MOKI'S MUSIC CORNER"
+horizontal_alignment = 1
+
+[node name="NowPlayingLabel" type="Label" parent="PetUI/MusicPanel/MusicContent" unique_id=377976575]
+layout_mode = 2
+text = "CHOOSE ANY GENRE:"
 
 [node name="GenreButtons" type="GridContainer" parent="PetUI/MusicPanel/MusicContent" unique_id=179207407]
 layout_mode = 2
@@ -219,10 +232,6 @@ text = "Motivation🏆"
 layout_mode = 2
 text = "Productive💡"
 
-[node name="NowPlayingLabel" type="Label" parent="PetUI/MusicPanel/MusicContent" unique_id=377976575]
-layout_mode = 2
-text = "CHOOSE ANY GENRE:"
-
 [node name="MusicControls" type="HBoxContainer" parent="PetUI/MusicPanel/MusicContent" unique_id=1545048509]
 layout_mode = 2
 
@@ -244,7 +253,6 @@ text = "Volume"
 
 [node name="VolumeSlider" type="HSlider" parent="PetUI/MusicPanel/MusicContent" unique_id=1228736472]
 layout_mode = 2
-step = 2.0
 value = 70.0
 
 [node name="ReminderTimer" type="Timer" parent="." unique_id=1807929979]
@@ -266,4 +274,5 @@ autostart = true
 [connection signal="pressed" from="PetUI/MusicPanel/MusicContent/MusicControls/PlayButton" to="." method="_on_play_music_button_pressed"]
 [connection signal="pressed" from="PetUI/MusicPanel/MusicContent/MusicControls/PauseButton" to="." method="_on_pause_music_button_pressed"]
 [connection signal="pressed" from="PetUI/MusicPanel/MusicContent/MusicControls/StopButton" to="." method="_on_stop_music_button_pressed"]
+[connection signal="value_changed" from="PetUI/MusicPanel/MusicContent/VolumeSlider" to="." method="_on_volume_slider_value_changed"]
 [connection signal="timeout" from="ReminderTimer" to="." method="_on_reminder_timer_timeout"]

@@ -239,7 +239,12 @@ func _on_pet_context_menu_id_pressed(id: int):
 			
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_ESCAPE and menu.visible:
+		if event.keycode == KEY_ESCAPE:
+			if music_panel.visible:
+				music_panel.hide()
+				menu.hide()
+				get_viewport().set_input_as_handled()
+		elif menu.visible:
 			menu.hide()
 			get_viewport().set_input_as_handled()
 			
@@ -287,7 +292,7 @@ func play_genre(genre: String, file_path: String):
 		return
 	music_player.stream = music_file
 	music_player.play()
-	now_playing_label.text = "NowPlayinh: " + genre
+	now_playing_label.text = "NowPlaying :  " + genre
 	
 func play_love():
 	play_genre("Love", "res://assets/music/love.mp3")
@@ -362,3 +367,10 @@ func _on_pause_music_button_pressed():
 
 func _on_stop_music_button_pressed() :
 	stop_music()
+
+
+func _on_volume_slider_value_changed(value: float):
+	if value <= 0.0:
+		music_player.volume_db = -80.0
+	else:
+		music_player.volume_db = linear_to_db(value / 100.0)
