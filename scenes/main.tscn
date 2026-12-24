@@ -166,9 +166,74 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
+[node name="MusicPanel" type="PanelContainer" parent="PetUI" unique_id=241496450]
+visible = false
+custom_minimum_size = Vector2(320, 360)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -180.0
+offset_right = 160.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MusicContent" type="VBoxContainer" parent="PetUI/MusicPanel" unique_id=762580495]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MusicTitle" type="Label" parent="PetUI/MusicPanel/MusicContent" unique_id=706947515]
+layout_mode = 2
+text = "MOKI'S MUSIC CORNER"
+
+[node name="GenreButtons" type="GridContainer" parent="PetUI/MusicPanel/MusicContent" unique_id=179207407]
+layout_mode = 2
+columns = 2
+
+[node name="LoveButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=1218705773]
+layout_mode = 2
+text = "Love ❤️"
+
+[node name="PhonkButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=252229200]
+layout_mode = 2
+text = "Phonk☠️"
+
+[node name="NostalgicButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=1814366389]
+layout_mode = 2
+text = "Nostalgic🥹"
+
+[node name="MotivationButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=597180101]
+layout_mode = 2
+text = "Motivation🏆"
+
+[node name="ProductiveButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=1777452763]
+layout_mode = 2
+text = "Productive💡"
+
+[node name="NowPlayingLabel" type="Label" parent="PetUI/MusicPanel/MusicContent" unique_id=377976575]
+layout_mode = 2
+text = "CHOOSE ANY GENRE:"
+
+[node name="MusicControls" type="HBoxContainer" parent="PetUI/MusicPanel/MusicContent" unique_id=1545048509]
+layout_mode = 2
+
+[node name="VolumeLabel" type="Label" parent="PetUI/MusicPanel/MusicContent" unique_id=719120889]
+layout_mode = 2
+text = "Volume"
+
+[node name="VolumeSlider" type="HSlider" parent="PetUI/MusicPanel/MusicContent" unique_id=1228736472]
+layout_mode = 2
+step = 2.0
+value = 70.0
+
 [node name="ReminderTimer" type="Timer" parent="." unique_id=1807929979]
 wait_time = 1800.0
 autostart = true
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1995147037]
 
 [connection signal="pressed" from="PetUI/Menu/WaterButton" to="." method="_on_water_button_pressed"]
 [connection signal="pressed" from="PetUI/Menu/PlayButton" to="." method="_on_play_button_pressed"]
