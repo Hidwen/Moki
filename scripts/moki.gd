@@ -65,16 +65,22 @@ func _on_pet_area_input_event(_viewport, event, _shape_index):
 			
 			
 func react_to_click():
+	play_action("happy", 5.0)
+
+
+func play_action(animation_name: String, duration: float):
 	if is_doing_something:
 		return
 		
 	is_doing_something = true
-	pet_sprite.play("happy")
-	await get_tree().create_timer(5.0).timeout
+	
+	pet_sprite.play(animation_name)
+	await get_tree().create_timer(duration).timeout
 	if is_inside_tree():
 		pet_sprite.play("idle")
 		is_doing_something = false
-	
+		
+		
 """func _process_drag():
 	if is_dragging:
 		global_position = get_global_mouse_position() + drag_offset"""

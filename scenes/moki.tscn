@@ -133,7 +133,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("9_fl83l")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"happy",
 "speed": 7.0
 }, {
@@ -175,7 +175,7 @@ script = ExtResource("1_ilxjg")
 [node name="PetSprite" type="AnimatedSprite2D" parent="." unique_id=911685749]
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_qnwt0")
-animation = &"happy"
+animation = &"blink"
 
 [node name="PetArea" type="Area2D" parent="." unique_id=82583883]
 

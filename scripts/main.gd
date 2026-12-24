@@ -27,12 +27,17 @@ var reminders := [
 ]
 
 func _ready():
+	$PetUI/Menu/CloseButton.pressed.connect(_on_close_button_pressed)
+	
 	load_game()
 	update_screen()
 	menu.hide()
 	pet_context_menu.id_pressed.connect(_on_pet_context_menu_id_pressed)
 	pet_context_menu.set_item_id(0, 0)
 	pet_context_menu.set_item_id(1, 1)
+	
+func _on_close_button_pressed():
+	menu.hide()
 
 func _process(_delta):
 	update_needs_labels()
@@ -59,14 +64,17 @@ func update_screen():
 
 func _on_water_button_pressed():
 	needs.give_water()
+	$Moki.play_action("drink", 3.0)
 	update_screen()
 	  
 func _on_play_button_pressed():
 	needs.give_attention() 
+	$Moki.play_action("happy", 5.0)
 	update_screen()
   
 func _on_rest_button_pressed():
 	needs.let_moki_rest() 
+	$Moki.play_action("sleep", 6.0)
 	update_screen()
 	
 
@@ -151,3 +159,9 @@ func _on_pet_context_menu_id_pressed(id: int):
 		1:
 			save_game()
 			get_tree().quit()
+			
+func _unhandled_input(event):
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ESCAPE and menu.visible:
+			menu.hide()
+			get_viewport().set_input_as_handled()
