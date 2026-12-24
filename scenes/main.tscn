@@ -106,6 +106,12 @@ offset_bottom = 235.0
 text = "Rest
 "
 
+[node name="MusicButton" type="Button" parent="PetUI/Menu" unique_id=1916350886]
+layout_mode = 0
+offset_right = 142.0
+offset_bottom = 31.0
+text = "Listen to Music ♫"
+
 [node name="ReminderLabel" type="Label" parent="PetUI/Menu" unique_id=2122348449]
 layout_mode = 0
 offset_left = 9.0
@@ -220,6 +226,18 @@ text = "CHOOSE ANY GENRE:"
 [node name="MusicControls" type="HBoxContainer" parent="PetUI/MusicPanel/MusicContent" unique_id=1545048509]
 layout_mode = 2
 
+[node name="PlayButton" type="Button" parent="PetUI/MusicPanel/MusicContent/MusicControls" unique_id=1654665257]
+layout_mode = 2
+text = "Play"
+
+[node name="PauseButton" type="Button" parent="PetUI/MusicPanel/MusicContent/MusicControls" unique_id=631259526]
+layout_mode = 2
+text = "Pause"
+
+[node name="StopButton" type="Button" parent="PetUI/MusicPanel/MusicContent/MusicControls" unique_id=1227993911]
+layout_mode = 2
+text = "Stop"
+
 [node name="VolumeLabel" type="Label" parent="PetUI/MusicPanel/MusicContent" unique_id=719120889]
 layout_mode = 2
 text = "Volume"
@@ -238,5 +256,14 @@ autostart = true
 [connection signal="pressed" from="PetUI/Menu/WaterButton" to="." method="_on_water_button_pressed"]
 [connection signal="pressed" from="PetUI/Menu/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="PetUI/Menu/RestButton" to="." method="_on_rest_button_pressed"]
+[connection signal="pressed" from="PetUI/Menu/MusicButton" to="." method="_on_music_button_pressed"]
 [connection signal="pressed" from="PetUI/Menu/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="PetUI/MusicPanel/MusicContent/GenreButtons/LoveButton" to="." method="_on_love_button_pressed"]
+[connection signal="pressed" from="PetUI/MusicPanel/MusicContent/GenreButtons/PhonkButton" to="." method="_on_phonk_button_pressed"]
+[connection signal="pressed" from="PetUI/MusicPanel/MusicContent/GenreButtons/NostalgicButton" to="." method="_on_nostalgic_button_pressed"]
+[connection signal="pressed" from="PetUI/MusicPanel/MusicContent/GenreButtons/MotivationButton" to="." method="_on_motivation_button_pressed"]
+[connection signal="pressed" from="PetUI/MusicPanel/MusicContent/GenreButtons/ProductiveButton" to="." method="_on_productive_button_pressed"]
+[connection signal="pressed" from="PetUI/MusicPanel/MusicContent/MusicControls/PlayButton" to="." method="_on_play_music_button_pressed"]
+[connection signal="pressed" from="PetUI/MusicPanel/MusicContent/MusicControls/PauseButton" to="." method="_on_pause_music_button_pressed"]
+[connection signal="pressed" from="PetUI/MusicPanel/MusicContent/MusicControls/StopButton" to="." method="_on_stop_music_button_pressed"]
 [connection signal="timeout" from="ReminderTimer" to="." method="_on_reminder_timer_timeout"]

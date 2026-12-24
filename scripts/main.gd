@@ -22,6 +22,11 @@ extends Node2D
 #var plant_stage := 0
 #var plant_water := 0
 
+@onready var music_player: AudioStreamPlayer = $MusicPlayer
+@onready var music_panel: PanelContainer = $PetUI/MusicPanel
+@onready var now_playing_label: Label = $PetUI/MusicPanel/MusicContent/NowPlayingLabel
+@onready var volume_slider: HSlider = $PetUI/MusicPanel/MusicContent/VolumeSlider
+
 var automatic_sleep_started := false
 
 var reminders := [
@@ -69,6 +74,8 @@ func _ready():
 	
 	randomize()
 	speech_bubble.hide()
+	music_panel.hide()
+	change_music_volume(volume_slider.value)
 	
 func _on_close_button_pressed():
 	menu.hide()
@@ -268,3 +275,90 @@ func show_water_reminder():
 
 	show_bubble("DRINK TIME! DRINK WATER? ", 7.0)
 	$Moki.play_action("drink", 3.0)
+
+
+#Music system:
+
+func play_genre(genre: String, file_path: String):
+	var music_file = load(file_path) as AudioStream
+	
+	if music_file == null:
+		now_playing_label.text = "Could not load music."
+		return
+	music_player.stream = music_file
+	music_player.play()
+	now_playing_label.text = "NowPlayinh: " + genre
+	
+func play_love():
+	play_genre("Love", "res://assets/music/love.mp3")
+	
+func play_phonk():
+	play_genre("Phonk", "res://assets/music/phonk.mp3")
+	
+func play_nostalgic():
+	play_genre("Nostalgic", "res://assets/music/nostalgic.mp3")
+	
+func play_motivation():
+	play_genre("Motivation", "res://assets/music/motivation.mp3")
+	
+func play_productive():
+	play_genre("Productive", "res://assets/music/productive.mp3")
+	
+func pause_music():
+	music_player.stream_paused = true
+	
+func resume_music():
+	if music_player.stream != null:
+		music_player.stream_paused = false
+		
+func stop_music():
+	music_player.stop()
+	now_playing_label.text = "Music Stopped"
+	
+func change_music_volume(value: float):
+	if value <= 0.0:
+		music_player.volume_db = -80.0
+	else:
+		music_player.volume_db = linear_to_db(value/100.0)
+		
+func open_music_panel():
+	menu.hide()
+	music_panel.show()
+	
+func close_music_panel():
+	menu.show()
+	music_panel.hide()
+
+
+func _on_music_button_pressed():
+	open_music_panel()
+
+
+func _on_love_button_pressed() :
+	play_love()
+
+
+func _on_phonk_button_pressed():
+	play_phonk()
+
+
+func _on_nostalgic_button_pressed() :
+	play_nostalgic()
+
+
+func _on_motivation_button_pressed() :
+	play_motivation()
+
+
+func _on_productive_button_pressed() :
+	play_productive()
+
+
+func _on_play_music_button_pressed() :
+	resume_music()
+
+func _on_pause_music_button_pressed():
+	pause_music()
+
+func _on_stop_music_button_pressed() :
+	stop_music()

@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://cfgr8tp471fvb"
-path="res://.godot/imported/motivation.MP3-e568e99ed24f83f14287080d98db904b.mp3str"
+path="res://.godot/imported/motivation.mp3-f1f738adacb189f486fbc0f8adc2a3bc.mp3str"
 
 [deps]
 
-source_file="res://assets/music/motivation.MP3"
-dest_files=["res://.godot/imported/motivation.MP3-e568e99ed24f83f14287080d98db904b.mp3str"]
+source_file="res://assets/music/motivation.mp3"
+dest_files=["res://.godot/imported/motivation.mp3-f1f738adacb189f486fbc0f8adc2a3bc.mp3str"]
 
 [params]
 

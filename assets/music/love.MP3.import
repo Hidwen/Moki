@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://ddpirbsbitcnu"
-path="res://.godot/imported/love.MP3-88d58b073e3d436ad779adcfea198a5a.mp3str"
+path="res://.godot/imported/love.mp3-5e1d9f344908e640eecb2932fbedfe04.mp3str"
 
 [deps]
 
-source_file="res://assets/music/love.MP3"
-dest_files=["res://.godot/imported/love.MP3-88d58b073e3d436ad779adcfea198a5a.mp3str"]
+source_file="res://assets/music/love.mp3"
+dest_files=["res://.godot/imported/love.mp3-5e1d9f344908e640eecb2932fbedfe04.mp3str"]
 
 [params]
 

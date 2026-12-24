@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://kb88d52jnopj"
-path="res://.godot/imported/nostalgic.MP3-c28248d35ad6fe93d4f0458d38e036a9.mp3str"
+path="res://.godot/imported/nostalgic.mp3-c7091a1ec70fe65db0a59b6c31f31305.mp3str"
 
 [deps]
 
-source_file="res://assets/music/nostalgic.MP3"
-dest_files=["res://.godot/imported/nostalgic.MP3-c28248d35ad6fe93d4f0458d38e036a9.mp3str"]
+source_file="res://assets/music/nostalgic.mp3"
+dest_files=["res://.godot/imported/nostalgic.mp3-c7091a1ec70fe65db0a59b6c31f31305.mp3str"]
 
 [params]
 
