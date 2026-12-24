@@ -12,7 +12,7 @@ extends Node2D
 
 @onready var plant_label: Label = $PetUI/Menu/PlantLabel
 @onready var garden_status: Label = $PetUI/Menu/GardenStatus
-@onready var reminder_label: Label = $PetUI/Menu/RemimderLabel
+@onready var reminder_label: Label = $PetUI/Menu/ReminderLabel
 
 var plant_stage := 0
 var plant_water := 0
@@ -128,3 +128,9 @@ func _notification(what):
 		
 		
 		
+
+
+func _on_quit_button_pressed():
+	save_game()
+	get_tree().quit()
+	

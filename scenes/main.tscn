@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://0a6amermvmwo" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://dgeig2kpjenbu" path="res://scripts/needs.gd" id="2_0wfyh"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+bg_color = Color(0.24546641, 0, 0.453125, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
 [node name="Main" type="Node2D" unique_id=595608767]
 script = ExtResource("1_sugp2")
 
@@ -21,83 +28,129 @@ anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = -280.0
 grow_horizontal = 2
 grow_vertical = 0
 
+[node name="Background" type="Panel" parent="PetUI/Menu" unique_id=1555005370]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_sugp2")
+
 [node name="HappinessLabel" type="Label" parent="PetUI/Menu" unique_id=10446552]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 43.0
 
 [node name="ThirstLabel" type="Label" parent="PetUI/Menu" unique_id=1406576934]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 20.0
+offset_top = 40.0
+offset_right = 60.0
+offset_bottom = 63.0
 
 [node name="SleepLabel" type="Label" parent="PetUI/Menu" unique_id=955131624]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 20.0
+offset_top = 100.0
+offset_right = 60.0
+offset_bottom = 123.0
 
 [node name="EnergyLabel" type="Label" parent="PetUI/Menu" unique_id=473053009]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 20.0
+offset_top = 140.0
+offset_right = 60.0
+offset_bottom = 163.0
 
 [node name="WaterButton" type="Button" parent="PetUI/Menu" unique_id=735239411]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 82.0
+offset_top = 248.0
+offset_right = 222.0
+offset_bottom = 279.0
 text = "Give Moki Water.
 "
 
 [node name="PlayButton" type="Button" parent="PetUI/Menu" unique_id=111717644]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Play with Moki."
+offset_left = 115.0
+offset_top = 195.0
+offset_right = 200.0
+offset_bottom = 235.0
+text = "Play
+"
 
 [node name="RestButton" type="Button" parent="PetUI/Menu" unique_id=628914330]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Let moki Rest."
+offset_left = 210.0
+offset_top = 195.0
+offset_right = 295.0
+offset_bottom = 235.0
+text = "Rest
+"
 
 [node name="GardenTitle" type="Label" parent="PetUI/Menu" unique_id=612305818]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 103.0
+offset_top = 8.0
+offset_right = 254.0
+offset_bottom = 31.0
 text = "Moki's little Garden"
 
 [node name="PlantLabel" type="Label" parent="PetUI/Menu" unique_id=552392158]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 19.0
+offset_top = 11.0
+offset_right = 60.0
+offset_bottom = 34.0
 text = "Plant"
 
 [node name="GardenStatus" type="Label" parent="PetUI/Menu" unique_id=1190774082]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 1.0
+offset_top = 61.0
+offset_right = 197.0
+offset_bottom = 84.0
 text = "A little seed is growing....."
 
 [node name="GardenWaterButton" type="Button" parent="PetUI/Menu" unique_id=926900529]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Water Plant"
+offset_left = 19.0
+offset_top = 195.0
+offset_right = 104.0
+offset_bottom = 235.0
+text = "Water
+"
 
 [node name="ReminderLabel" type="Label" parent="PetUI/Menu" unique_id=2122348449]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_top = 40.0
+offset_right = 341.0
+offset_bottom = 63.0
 text = "Moki says: Remember to drink some Water !"
 
 [node name="SaveButton" type="Button" parent="PetUI/Menu" unique_id=1533572804]
 layout_mode = 0
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 153.0
+offset_top = 152.0
+offset_right = 240.0
+offset_bottom = 183.0
 text = "Save Moki"
+
+[node name="QuitButton" type="Button" parent="PetUI/Menu" unique_id=1808334579]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 95.0
+offset_right = 264.0
+offset_bottom = 126.0
+text = "Quit moki."
 
 [node name="ReminderTimer" type="Timer" parent="." unique_id=1807929979]
 wait_time = 1800.0
@@ -107,4 +160,5 @@ autostart = true
 [connection signal="pressed" from="PetUI/Menu/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="PetUI/Menu/RestButton" to="." method="_on_rest_button_pressed"]
 [connection signal="pressed" from="PetUI/Menu/GardenWaterButton" to="." method="_on_garden_water_button_pressed"]
+[connection signal="pressed" from="PetUI/Menu/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="timeout" from="ReminderTimer" to="." method="_on_reminder_timer_timeout"]
