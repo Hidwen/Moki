@@ -41,10 +41,10 @@ func _process(delta):
 			
 		
 		
-	"""if not is_doing_something:
-		pet_sprite.play("blink")
-		await pet_sprite.animation_finished
-		pet_sprite.play("idle")"""
+	#if not is_doing_something:
+	#	pet_sprite.play("blink")
+	#	await pet_sprite.animation_finished
+	#	pet_sprite.play("idle")
 		
 func play_blink():
 	is_doing_something = true
@@ -65,6 +65,10 @@ func _on_pet_area_input_event(_viewport, event, _shape_index):
 			
 			
 func react_to_click():
+	if is_doing_something:
+		return
+		
+	get_parent().play_happy_sound()
 	play_action("happy", 5.0)
 
 
@@ -81,7 +85,7 @@ func play_action(animation_name: String, duration: float):
 		is_doing_something = false
 		
 		
-"""func _process_drag():
-	if is_dragging:
-		global_position = get_global_mouse_position() + drag_offset"""
-		
+#func _process_drag():
+#	if is_dragging:
+#		global_position = get_global_mouse_position() + drag_offset
+#		

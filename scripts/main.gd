@@ -27,6 +27,12 @@ extends Node2D
 @onready var now_playing_label: Label = $PetUI/MusicPanel/MusicContent/NowPlayingLabel
 @onready var volume_slider: HSlider = $PetUI/MusicPanel/MusicContent/VolumeSlider
 
+#sound effects:
+@onready var sleep_sound: AudioStreamPlayer = $SleepSound
+@onready var drink_sound: AudioStreamPlayer = $DrinkSound
+@onready var happy_sound: AudioStreamPlayer = $HappySound
+@onready var blink_sound: AudioStreamPlayer = $BlinkSound
+
 var automatic_sleep_started := false
 
 var reminders := [
@@ -147,21 +153,27 @@ func update_screen():
 
 func _on_water_button_pressed():
 	needs.give_water()
-	$Moki.play_action("drink", 3.0)
+	drink_sound.play()
+	$Moki.play_action("drink", 2.0)
 	update_screen()
 	menu.hide()
 	  
 func _on_play_button_pressed():
 	needs.give_attention() 
+	happy_sound.play()
 	$Moki.play_action("happy", 5.0)
 	update_screen()
 	menu.hide()
   
 func _on_rest_button_pressed():
 	needs.let_moki_rest() 
+	sleep_sound.play()
 	$Moki.play_action("sleep", 6.0)
 	update_screen()
 	menu.hide()
+	await get_tree().create_timer(6.0).timeout
+	if is_inside_tree():
+		sleep_sound.stop()
 
 
 #func _on_garden_water_button_pressed():
@@ -263,7 +275,12 @@ func check_moki_energy():
 		needs.start_sleep()
 		reminder_label.text = "SLEEP TIME! IM SO TIRED."
 		reminder_label.show()
+		sleep_sound.play()
 		$Moki.play_action("sleep", 120.0)
+		
+		await get_tree().create_timer(120.0).timeout
+		if is_inside_tree():
+			sleep_sound.stop()
 
 func show_bubble(message: String, duration: float = 6.0):
 	bubble_text.text = message
@@ -282,6 +299,7 @@ func show_random_larp_message():
 
 	var message_index = randi_range(0, larp_moki.size() - 1)
 	show_bubble(larp_moki[message_index])
+	blink_sound.play()
 	
 func show_water_reminder():
 	if needs.is_sleeping:
@@ -383,3 +401,13 @@ func _on_volume_slider_value_changed(value: float):
 		music_player.volume_db = -80.0
 	else:
 		music_player.volume_db = linear_to_db(value / 100.0)
+
+
+#sound effects:
+func play_happy_sound():
+	happy_sound.play()
+	
+	await get_tree().create_timer(5.5).timeout
+	
+	if is_inside_tree():
+		happy_sound.stop()
