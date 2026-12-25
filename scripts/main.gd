@@ -117,7 +117,7 @@ func _process(delta):
 	#Random larp msg per 3 min
 	larp_time += delta
 
-	if larp_time >= 180.0:
+	if larp_time >= 75.0:
 		if not needs.is_sleeping and not $Moki.is_doing_something:
 			larp_time = 0.0
 			show_random_larp_message()
@@ -152,6 +152,8 @@ func update_screen():
 	#		garden_status.text = "You plant has bloomed ." 
 
 func _on_water_button_pressed():
+	if needs.is_sleeping:
+		return
 	needs.give_water()
 	drink_sound.play()
 	$Moki.play_action("drink", 2.0)
@@ -159,6 +161,8 @@ func _on_water_button_pressed():
 	menu.hide()
 	  
 func _on_play_button_pressed():
+	if needs.is_sleeping:
+		return
 	needs.give_attention() 
 	happy_sound.play()
 	$Moki.play_action("happy", 5.0)
@@ -166,6 +170,8 @@ func _on_play_button_pressed():
 	menu.hide()
   
 func _on_rest_button_pressed():
+	if needs.is_sleeping:
+		return
 	needs.let_moki_rest() 
 	sleep_sound.play()
 	$Moki.play_action("sleep", 6.0)

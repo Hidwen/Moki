@@ -7,6 +7,12 @@ var blink_clock := 0.0
 var next_blink_time := 4.0
 var is_doing_something := false
 
+#random time moving system
+var idle_move_timer := 150.0
+var is_idle_moving := false
+var idle_target_x := 0
+var idle_move_speed := 75.0
+
 var is_dragging := false
 #var drag_offset := Vector2.ZERO
 #var drag_start_position := Vector2.ZERO
@@ -22,6 +28,8 @@ func _ready():
 	pet_sprite.play("idle")
 	next_blink_time = randf_range(3.0,5.0)
 	
+	idle_move_timer = 40
+	
 	
 func _process(delta):
 	bob_clock += delta
@@ -34,7 +42,7 @@ func _process(delta):
 	
 	if is_doing_something:
 		return
-		
+	update_idle_movement(delta)
 	if blink_clock >= next_blink_time:
 		blink_clock = 0.0
 		next_blink_time = randf_range(3.0,5.0)
@@ -149,3 +157,62 @@ func play_action(animation_name: String, duration: float):
 #	if is_dragging:
 #		global_position = get_global_mouse_position() + drag_offset
 #		
+
+#random idle movement:
+func update_idle_movement(delta):
+	if is_dragging:
+		return
+	if not is_idle_moving:
+		idle_move_timer -= delta
+		if idle_move_timer <= 0.0:
+			start_idle_movement()
+		return
+	var current_position = DisplayServer.window_get_position()
+	var next_x = move_toward(
+		float(current_position.x),
+		float(idle_target_x),
+		idle_move_speed * delta
+	)
+	DisplayServer.window_set_position(
+		Vector2i(roundi(next_x), current_position.y)
+	 )
+	if roundi(next_x) == idle_target_x:
+		is_idle_moving = false
+		idle_move_timer = 40
+	
+		
+		
+func start_idle_movement():
+	var screen_id = DisplayServer.window_get_current_screen()
+	var screen_position = DisplayServer.screen_get_position(screen_id)
+	var screen_size = DisplayServer.screen_get_size(screen_id)
+	var window_size = DisplayServer.window_get_size()
+	var current_position = DisplayServer.window_get_position()
+	var min_x = screen_position.x
+	var max_x = screen_position.x + screen_size.x - window_size.x
+	var left_space = current_position.x - min_x
+	var right_space = max_x - current_position.x
+	var direction = 1
+		
+	if left_space < 80:
+		direction = 1
+	elif right_space < 80:
+		direction = -1
+	else:
+		direction = -1 if randi_range(0, 1) == 0 else 1
+		
+	var distance = randi_range(100, 180)
+		
+	idle_target_x = clampi(
+		current_position.x + direction * distance,
+		min_x,
+		max_x
+	)
+	
+	if idle_target_x != current_position.x:
+		is_idle_moving = true
+		
+		if direction > 0:
+			pet_sprite.flip_h = false
+		else:
+			pet_sprite.flip_h = true
