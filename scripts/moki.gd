@@ -13,8 +13,8 @@ var is_dragging := false
 var has_dragged := false
 
 var last_drag_position := Vector2.ZERO
-var drag_start_mouse_position := Vector2i.ZERO
-var drag_start_window_position := Vector2i.ZERO
+#var drag_start_mouse_position := Vector2i.ZERO
+#var drag_start_window_position := Vector2i.ZERO
 #Settings functions:
 
 func _ready():
@@ -86,10 +86,9 @@ func _input(event):
 	if not is_dragging:
 		return
 	if event is InputEventMouseMotion:
-		var mouse_position = DisplayServer.mouse_get_position()
-		var movement = mouse_position - drag_start_mouse_position
+		var movement = event.relative
 		
-		if movement.length() > 8 :
+		if movement.length() > 0.5 :
 			has_dragged = true
 		#if drag_start_position.distance_to(get_global_mouse_position()) > 8:
 		#	has_dragged = true
@@ -100,9 +99,11 @@ func _input(event):
 				pet_sprite.flip_h = false
 			elif movement.x < -1.0:
 				pet_sprite.flip_h = true
-			DisplayServer.window_set_position(
-				drag_start_mouse_position + movement
-			)
+			#entire desktop window moving
+			var current_position = DisplayServer.window_get_position()
+			var new_position = current_position + Vector2i(movement.round())
+			
+			DisplayServer.window_set_position(new_position)
 			
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
