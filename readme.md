@@ -44,4 +44,4 @@ moment for the user. Its fun to interact and contains different features like: M
    <h2>How to Try Moki?</h2>
    <p>To try Moki for yourself, you can visit the itch.io page of ours.</p>
    <h3>Click on Try now.</h3>
-   <a href="">TryNow</a>
+   <a href="https://hidwen.itch.io/moki">TryNow</a>
