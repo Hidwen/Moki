@@ -8,12 +8,13 @@ var next_blink_time := 4.0
 var is_doing_something := false
 
 var is_dragging := false
-var drag_offset := Vector2.ZERO
-var drag_start_position := Vector2.ZERO
+#var drag_offset := Vector2.ZERO
+#var drag_start_position := Vector2.ZERO
 var has_dragged := false
 
 var last_drag_position := Vector2.ZERO
-
+var drag_start_mouse_position := Vector2i.ZERO
+var drag_start_window_position := Vector2i.ZERO
 #Settings functions:
 
 func _ready():
@@ -75,8 +76,8 @@ func _on_pet_area_input_event(_viewport, event, _shape_index):
 			if not is_doing_something:
 				is_dragging = true
 				has_dragged = false
-				drag_start_position = get_global_mouse_position()
-				drag_offset = global_position - get_global_mouse_position()
+				#drag_start_position = get_global_mouse_position()
+				#drag_offset = global_position - get_global_mouse_position()
 			
 		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 			get_parent().show_pet_context_menu()
@@ -85,17 +86,24 @@ func _input(event):
 	if not is_dragging:
 		return
 	if event is InputEventMouseMotion:
-		if drag_start_position.distance_to(get_global_mouse_position()) > 8:
+		var mouse_position = DisplayServer.mouse_get_position()
+		var movement = mouse_position - drag_start_mouse_position
+		
+		if movement.length() > 8 :
 			has_dragged = true
-		if has_dragged:
-			var new_position = get_global_mouse_position() + drag_offset
-			var movement = new_position.x - global_position.x
+		#if drag_start_position.distance_to(get_global_mouse_position()) > 8:
+		#	has_dragged = true
 			
-			if movement > 1.0:
+		if has_dragged:
+			#var movement = new_position.x - global_position.x
+			if movement.x > 1.0:
 				pet_sprite.flip_h = false
-			elif movement < -1.0:
+			elif movement.x < -1.0:
 				pet_sprite.flip_h = true
-				
+			DisplayServer.window_set_position(
+				drag_start_mouse_position + movement
+			)
+			
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 			is_dragging = false
