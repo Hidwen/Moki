@@ -9,6 +9,10 @@ var is_doing_something := false
 
 var is_dragging := false
 var drag_offset := Vector2.ZERO
+var drag_start_position := Vector2.ZERO
+var has_dragged := false
+
+var last_drag_position := Vector2.ZERO
 
 #Settings functions:
 
@@ -26,19 +30,28 @@ func _process(delta):
 	#floating state:
 	pet_sprite.position.y = sin(bob_clock * 2.0) * 5.0
 	
-	#blink stage and interval:
-	if blink_clock >= randf_range(3.0,5.0):
+	
+	if is_doing_something:
+		return
+		
+	if blink_clock >= next_blink_time:
 		blink_clock = 0.0
+		next_blink_time = randf_range(3.0,5.0)
+		play_blink()
 		
-		# Up and down movement of moki
-		pet_sprite.position.y = sin(bob_clock*2.0)*5.0
-		
-		#Realistic blink without affecting other animations
-		if not is_doing_something and blink_clock >= next_blink_time:
-			blink_clock = 0.0
-			next_blink_time = randf_range(3.0,5.0)
-			play_blink()
-			
+	##blink stage and interval:
+	#if blink_clock >= randf_range(3.0,5.0):
+	#	blink_clock = 0.0
+	#	
+	#	# Up and down movement of moki
+	#	pet_sprite.position.y = sin(bob_clock*2.0)*5.0
+	#	
+	#	#Realistic blink without affecting other animations
+	#	if not is_doing_something and blink_clock >= next_blink_time:
+	#		blink_clock = 0.0
+	#		next_blink_time = randf_range(3.0,5.0)
+	#		play_blink()
+	#		
 		
 		
 	#if not is_doing_something:
@@ -58,11 +71,36 @@ func play_blink():
 		
 func _on_pet_area_input_event(_viewport, event, _shape_index):
 	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_LEFT :
-			react_to_click()
-		elif event.button_index == MOUSE_BUTTON_RIGHT:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed :
+			if not is_doing_something:
+				is_dragging = true
+				has_dragged = false
+				drag_start_position = get_global_mouse_position()
+				drag_offset = global_position - get_global_mouse_position()
+			
+		elif event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
 			get_parent().show_pet_context_menu()
 			
+func _input(event):
+	if not is_dragging:
+		return
+	if event is InputEventMouseMotion:
+		if drag_start_position.distance_to(get_global_mouse_position()) > 8:
+			has_dragged = true
+		if has_dragged:
+			var new_position = get_global_mouse_position() + drag_offset
+			var movement = new_position.x - global_position.x
+			
+			if movement > 1.0:
+				pet_sprite.flip_h = false
+			elif movement < -1.0:
+				pet_sprite.flip_h = true
+				
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			is_dragging = false
+		if not has_dragged:
+			react_to_click()
 			
 func react_to_click():
 	if is_doing_something:
