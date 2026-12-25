@@ -24,7 +24,7 @@ texture = ExtResource("4_jyhfs")
 texture_margin_left = 15.0
 texture_margin_top = 15.0
 texture_margin_right = 15.0
-texture_margin_bottom = 15.0
+texture_margin_bottom = 20.0
 
 [node name="Main" type="Node2D" unique_id=595608767]
 script = ExtResource("1_sugp2")
@@ -180,24 +180,19 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="MusicPanel" type="PanelContainer" parent="PetUI" unique_id=241496450]
-visible = false
-custom_minimum_size = Vector2(320, 360)
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -160.0
-offset_top = -180.0
-offset_right = 160.0
-offset_bottom = 180.0
-grow_horizontal = 2
-grow_vertical = 2
+custom_minimum_size = Vector2(420, 360)
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 450.0
+offset_bottom = 390.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_sugp2")
 
 [node name="MusicContent" type="VBoxContainer" parent="PetUI/MusicPanel" unique_id=762580495]
+custom_minimum_size = Vector2(320, 280)
+custom_maximum_size = Vector2(320, 280)
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 14
+alignment = 1
 
 [node name="MusicTitle" type="Label" parent="PetUI/MusicPanel/MusicContent" unique_id=706947515]
 layout_mode = 2
@@ -207,33 +202,45 @@ horizontal_alignment = 1
 [node name="NowPlayingLabel" type="Label" parent="PetUI/MusicPanel/MusicContent" unique_id=377976575]
 layout_mode = 2
 text = "CHOOSE ANY GENRE:"
+horizontal_alignment = 1
 
 [node name="GenreButtons" type="GridContainer" parent="PetUI/MusicPanel/MusicContent" unique_id=179207407]
+custom_maximum_size = Vector2(-1, 0)
 layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
 columns = 2
 
 [node name="LoveButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=1218705773]
+custom_minimum_size = Vector2(120, 30)
+custom_maximum_size = Vector2(120, 42)
 layout_mode = 2
 text = "Love ❤️"
 
 [node name="PhonkButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=252229200]
+custom_maximum_size = Vector2(155, 42)
 layout_mode = 2
 text = "Phonk☠️"
 
 [node name="NostalgicButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=1814366389]
+custom_minimum_size = Vector2(170, 42)
 layout_mode = 2
 text = "Nostalgic🥹"
 
 [node name="MotivationButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=597180101]
+custom_minimum_size = Vector2(170, 42)
 layout_mode = 2
 text = "Motivation🏆"
 
 [node name="ProductiveButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=1777452763]
+custom_minimum_size = Vector2(170, 42)
 layout_mode = 2
 text = "Productive💡"
 
 [node name="MusicControls" type="HBoxContainer" parent="PetUI/MusicPanel/MusicContent" unique_id=1545048509]
 layout_mode = 2
+alignment = 1
 
 [node name="PlayButton" type="Button" parent="PetUI/MusicPanel/MusicContent/MusicControls" unique_id=1654665257]
 layout_mode = 2
@@ -250,6 +257,7 @@ text = "Stop"
 [node name="VolumeLabel" type="Label" parent="PetUI/MusicPanel/MusicContent" unique_id=719120889]
 layout_mode = 2
 text = "Volume"
+horizontal_alignment = 1
 
 [node name="VolumeSlider" type="HSlider" parent="PetUI/MusicPanel/MusicContent" unique_id=1228736472]
 layout_mode = 2

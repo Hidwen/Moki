@@ -102,7 +102,7 @@ func _process(delta):
 	#Random larp msg per 3 min
 	larp_time += delta
 
-	if larp_time >= 300.0:
+	if larp_time >= 180.0:
 		if not needs.is_sleeping and not $Moki.is_doing_something:
 			larp_time = 0.0
 			show_random_larp_message()
