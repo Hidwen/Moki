@@ -4,10 +4,21 @@
 [ext_resource type="Script" uid="uid://0a6amermvmwo" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Script" uid="uid://dgeig2kpjenbu" path="res://scripts/needs.gd" id="2_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://efgflmcx16ar" path="res://assets/bg/bgimage.jpg" id="4_jyhfs"]
+[ext_resource type="FontFile" uid="uid://dpk5ih7t78eg7" path="res://assets/fonts/GraenMetal-Regular.otf" id="5_choun"]
 [ext_resource type="AudioStream" uid="uid://sjskcjmlen87" path="res://assets/sounds/blink.mp3" id="5_tipki"]
 [ext_resource type="AudioStream" uid="uid://ck5mbyvn7mtia" path="res://assets/sounds/happy.mp3" id="6_85g3d"]
+[ext_resource type="FontFile" uid="uid://w22q5vj6ap6p" path="res://assets/fonts/Rondured Regular.otf" id="6_ya4ey"]
 [ext_resource type="AudioStream" uid="uid://qrkit88v7n26" path="res://assets/sounds/drink.mp3" id="7_choun"]
 [ext_resource type="AudioStream" uid="uid://cahgugtipj0r7" path="res://assets/sounds/sleep.mp3" id="8_ya4ey"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tipki"]
+bg_color = Color(0.07450981, 0.07450981, 0.07450981, 0.5647059)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7176471, 0.7176471, 0.7176471, 0.24705882)
+corner_detail = 20
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jyhfs"]
 texture = ExtResource("4_jyhfs")
@@ -23,12 +34,6 @@ corner_radius_top_right = 18
 corner_radius_bottom_right = 18
 corner_radius_bottom_left = 18
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sugp2"]
-content_margin_right = 15.0
-texture = ExtResource("4_jyhfs")
-texture_margin_left = 15.0
-texture_margin_right = 15.0
-
 [node name="Main" type="Node2D" unique_id=595608767]
 script = ExtResource("1_sugp2")
 
@@ -41,6 +46,7 @@ script = ExtResource("2_0wfyh")
 [node name="PetUI" type="CanvasLayer" parent="." unique_id=183472632]
 
 [node name="Menu" type="Control" parent="PetUI" unique_id=2078706488]
+visible = false
 layout_mode = 3
 anchors_preset = 12
 anchor_top = 1.0
@@ -50,7 +56,18 @@ offset_top = -280.0
 grow_horizontal = 2
 grow_vertical = 0
 
+[node name="GlassBackground" type="Panel" parent="PetUI/Menu" unique_id=1072635764]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tipki")
+
 [node name="Background" type="Panel" parent="PetUI/Menu" unique_id=1555005370]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -61,17 +78,20 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_jyhfs")
 
 [node name="MokiStatus" type="Label" parent="PetUI/Menu" unique_id=2092012462]
 layout_mode = 0
-offset_left = 20.0
-offset_right = 116.0
-offset_bottom = 23.0
+offset_left = 102.0
+offset_top = 7.0
+offset_right = 251.0
+offset_bottom = 42.0
+theme_override_fonts/font = ExtResource("5_choun")
+theme_override_font_sizes/font_size = 27
 text = "Moki Status:"
 
 [node name="HappinessLabel" type="Label" parent="PetUI/Menu" unique_id=10446552]
 layout_mode = 0
 offset_left = 20.0
-offset_top = 38.0
+offset_top = 45.0
 offset_right = 121.0
-offset_bottom = 61.0
+offset_bottom = 68.0
 
 [node name="ThirstLabel" type="Label" parent="PetUI/Menu" unique_id=1406576934]
 layout_mode = 0
@@ -90,9 +110,9 @@ offset_bottom = 109.0
 [node name="EnergyLabel" type="Label" parent="PetUI/Menu" unique_id=473053009]
 layout_mode = 0
 offset_left = 20.0
-offset_top = 22.0
+offset_top = 29.0
 offset_right = 118.0
-offset_bottom = 49.0
+offset_bottom = 56.0
 
 [node name="WaterButton" type="Button" parent="PetUI/Menu" unique_id=735239411]
 layout_mode = 0
@@ -100,6 +120,8 @@ offset_left = 20.0
 offset_top = 195.0
 offset_right = 105.0
 offset_bottom = 235.0
+theme_override_fonts/font = ExtResource("5_choun")
+theme_override_font_sizes/font_size = 25
 text = "Water"
 
 [node name="PlayButton" type="Button" parent="PetUI/Menu" unique_id=111717644]
@@ -108,6 +130,8 @@ offset_left = 115.0
 offset_top = 195.0
 offset_right = 200.0
 offset_bottom = 235.0
+theme_override_fonts/font = ExtResource("5_choun")
+theme_override_font_sizes/font_size = 25
 text = "Play
 "
 
@@ -117,15 +141,19 @@ offset_left = 210.0
 offset_top = 195.0
 offset_right = 295.0
 offset_bottom = 235.0
+theme_override_fonts/font = ExtResource("5_choun")
+theme_override_font_sizes/font_size = 25
 text = "Rest
 "
 
 [node name="MusicButton" type="Button" parent="PetUI/Menu" unique_id=1916350886]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 142.0
-offset_right = 164.0
-offset_bottom = 187.0
+offset_left = 25.0
+offset_top = 145.0
+offset_right = 173.0
+offset_bottom = 190.0
+theme_override_fonts/font = ExtResource("6_ya4ey")
+theme_override_font_sizes/font_size = 23
 text = "Listen to Music ♫"
 
 [node name="ReminderLabel" type="Label" parent="PetUI/Menu" unique_id=2122348449]
@@ -190,12 +218,10 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="MusicPanel" type="PanelContainer" parent="PetUI" unique_id=241496450]
-visible = false
 offset_right = 344.0
 offset_bottom = 280.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_styles/panel = SubResource("StyleBoxTexture_sugp2")
 
 [node name="MusicContent" type="VBoxContainer" parent="PetUI/MusicPanel" unique_id=762580495]
 layout_mode = 2
@@ -203,7 +229,8 @@ alignment = 1
 
 [node name="MusicTitle" type="Label" parent="PetUI/MusicPanel/MusicContent" unique_id=706947515]
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("5_choun")
+theme_override_font_sizes/font_size = 28
 text = "MOKI'S MUSIC CORNER"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -229,6 +256,8 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(10, 0)
 offset_transform_visual_only = false
+theme_override_fonts/font = ExtResource("6_ya4ey")
+theme_override_font_sizes/font_size = 21
 text = "Love ❤️"
 
 [node name="PhonkButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=252229200]
@@ -238,6 +267,8 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(30, 0)
 offset_transform_visual_only = false
+theme_override_fonts/font = ExtResource("6_ya4ey")
+theme_override_font_sizes/font_size = 21
 text = "Phonk☠️"
 
 [node name="NostalgicButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=1814366389]
@@ -247,6 +278,8 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(10, 0)
 offset_transform_visual_only = false
+theme_override_fonts/font = ExtResource("6_ya4ey")
+theme_override_font_sizes/font_size = 21
 text = "Nostalgic🥹"
 
 [node name="MotivationButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=597180101]
@@ -256,6 +289,8 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(30, 0)
 offset_transform_visual_only = false
+theme_override_fonts/font = ExtResource("6_ya4ey")
+theme_override_font_sizes/font_size = 21
 text = "Motivation🏆"
 
 [node name="ProductiveButton" type="Button" parent="PetUI/MusicPanel/MusicContent/GenreButtons" unique_id=1777452763]
@@ -265,6 +300,8 @@ layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(10, 0)
 offset_transform_visual_only = false
+theme_override_fonts/font = ExtResource("6_ya4ey")
+theme_override_font_sizes/font_size = 21
 text = "Productive💡"
 
 [node name="MusicControls" type="HBoxContainer" parent="PetUI/MusicPanel/MusicContent" unique_id=1545048509]
@@ -305,7 +342,7 @@ custom_minimum_size = Vector2(200, 24)
 custom_maximum_size = Vector2(300, -1)
 layout_mode = 2
 offset_transform_enabled = true
-offset_transform_position = Vector2(0, 18)
+offset_transform_position = Vector2(20, 18)
 offset_transform_visual_only = false
 value = 70.0
 
