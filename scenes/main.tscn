@@ -47,7 +47,6 @@ grow_horizontal = 2
 grow_vertical = 0
 
 [node name="Background" type="Panel" parent="PetUI/Menu" unique_id=1555005370]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -56,33 +55,40 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_jyhfs")
 
+[node name="MokiStatus" type="Label" parent="PetUI/Menu" unique_id=2092012462]
+layout_mode = 0
+offset_left = 20.0
+offset_right = 116.0
+offset_bottom = 23.0
+text = "Moki Status:"
+
 [node name="HappinessLabel" type="Label" parent="PetUI/Menu" unique_id=10446552]
 layout_mode = 0
 offset_left = 20.0
-offset_top = 20.0
+offset_top = 38.0
 offset_right = 121.0
-offset_bottom = 43.0
+offset_bottom = 61.0
 
 [node name="ThirstLabel" type="Label" parent="PetUI/Menu" unique_id=1406576934]
 layout_mode = 0
 offset_left = 20.0
-offset_top = 45.0
+offset_top = 68.0
 offset_right = 114.0
-offset_bottom = 68.0
+offset_bottom = 91.0
 
 [node name="SleepLabel" type="Label" parent="PetUI/Menu" unique_id=955131624]
 layout_mode = 0
 offset_left = 20.0
-offset_top = 76.0
+offset_top = 86.0
 offset_right = 110.0
-offset_bottom = 99.0
+offset_bottom = 109.0
 
 [node name="EnergyLabel" type="Label" parent="PetUI/Menu" unique_id=473053009]
 layout_mode = 0
 offset_left = 20.0
-offset_top = 93.0
+offset_top = 22.0
 offset_right = 118.0
-offset_bottom = 120.0
+offset_bottom = 49.0
 
 [node name="WaterButton" type="Button" parent="PetUI/Menu" unique_id=735239411]
 layout_mode = 0
@@ -112,10 +118,10 @@ text = "Rest
 
 [node name="MusicButton" type="Button" parent="PetUI/Menu" unique_id=1916350886]
 layout_mode = 0
-offset_left = 146.0
-offset_top = 138.0
-offset_right = 294.0
-offset_bottom = 183.0
+offset_left = 16.0
+offset_top = 142.0
+offset_right = 164.0
+offset_bottom = 187.0
 text = "Listen to Music ♫"
 
 [node name="ReminderLabel" type="Label" parent="PetUI/Menu" unique_id=2122348449]
@@ -128,9 +134,9 @@ text = "Moki says: Remember to drink some Water !"
 
 [node name="SaveButton" type="Button" parent="PetUI/Menu" unique_id=1533572804]
 layout_mode = 0
-offset_left = 157.0
+offset_left = 164.0
 offset_top = 242.0
-offset_right = 213.0
+offset_right = 220.0
 offset_bottom = 273.0
 text = "Save"
 

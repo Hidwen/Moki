@@ -46,15 +46,24 @@ var larp_moki := [
 	"I wanna go do some pvp.",
 	"I am a cute potato !!",
 	"We are inside a matrix.",
-	"Ant man recipe is a secret !! Ssshhh !",
+	"Antman recipe is a secret !! Ssshhh !",
 	"Sponge Cake.",
 	"Twinkle Twinkle Little Star.",
 	"I HAVE SOO MUCH AURA !",
 	"I love bumblebee.",
 	"I'm a gummy bear ! Rawrrerr !",
 	"You are the coolest person after me.",
-	"First way to win is not to lose !"
-	
+	"First way to win is not to lose !",
+	"The music feature is hella fire !",
+	"Heavenly Honoured !!!",
+	"Hidwen got some real good song choice.",
+	"I love Sleeping.",
+	"Are you a ender dragon?",
+	"Peak Comeback Coming !!",
+	"You are cute.",
+	"Failure isnt a loss but learning step.",
+	"A walk of mile starts with single step.",
+	"You gain by working hard."
 ]
 
 var larp_time := 0.0
